@@ -42,6 +42,7 @@ import { Route as ApiRegistrationsRegistrationIdRouteImport } from './routes/api
 import { Route as ApiRegistrationsResendRouteImport } from './routes/api/registrations/resend'
 import { Route as ApiRegistrationsStatsRouteImport } from './routes/api/registrations/stats'
 import { Route as ApiSpeakersIndexRouteImport } from './routes/api/speakers/index'
+import { Route as ApiAdminRecipientsIndexRouteImport } from './routes/api/admin/recipients/index'
 import { Route as ApiAdminSendEmailIndexRouteImport } from './routes/api/admin/send-email/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -211,6 +212,11 @@ const ApiSpeakersIndexRoute = ApiSpeakersIndexRouteImport.update({
   path: '/api/speakers/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminRecipientsIndexRoute = ApiAdminRecipientsIndexRouteImport.update({
+  id: '/api/admin/recipients/',
+  path: '/api/admin/recipients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminSendEmailIndexRoute = ApiAdminSendEmailIndexRouteImport.update({
   id: '/api/admin/send-email/',
   path: '/api/admin/send-email/',
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/api/pitch-applications/': typeof ApiPitchApplicationsIndexRoute
   '/api/registrations/': typeof ApiRegistrationsIndexRoute
   '/api/speakers/': typeof ApiSpeakersIndexRoute
+  '/api/admin/recipients/': typeof ApiAdminRecipientsIndexRoute
   '/api/admin/send-email/': typeof ApiAdminSendEmailIndexRoute
 }
 export interface FileRoutesByTo {
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/api/pitch-applications': typeof ApiPitchApplicationsIndexRoute
   '/api/registrations': typeof ApiRegistrationsIndexRoute
   '/api/speakers': typeof ApiSpeakersIndexRoute
+  '/api/admin/recipients': typeof ApiAdminRecipientsIndexRoute
   '/api/admin/send-email': typeof ApiAdminSendEmailIndexRoute
 }
 export interface FileRoutesById {
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/api/pitch-applications/': typeof ApiPitchApplicationsIndexRoute
   '/api/registrations/': typeof ApiRegistrationsIndexRoute
   '/api/speakers/': typeof ApiSpeakersIndexRoute
+  '/api/admin/recipients/': typeof ApiAdminRecipientsIndexRoute
   '/api/admin/send-email/': typeof ApiAdminSendEmailIndexRoute
 }
 export interface FileRouteTypes {
@@ -361,6 +370,7 @@ export interface FileRouteTypes {
     | '/api/pitch-applications/'
     | '/api/registrations/'
     | '/api/speakers/'
+    | '/api/admin/recipients/'
     | '/api/admin/send-email/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -396,6 +406,7 @@ export interface FileRouteTypes {
     | '/api/pitch-applications'
     | '/api/registrations'
     | '/api/speakers'
+    | '/api/admin/recipients'
     | '/api/admin/send-email'
   id:
     | '__root__'
@@ -432,6 +443,7 @@ export interface FileRouteTypes {
     | '/api/pitch-applications/'
     | '/api/registrations/'
     | '/api/speakers/'
+    | '/api/admin/recipients/'
     | '/api/admin/send-email/'
   fileRoutesById: FileRoutesById
 }
@@ -459,6 +471,7 @@ export interface RootRouteChildren {
   ApiPitchApplicationsIndexRoute: typeof ApiPitchApplicationsIndexRoute
   ApiRegistrationsIndexRoute: typeof ApiRegistrationsIndexRoute
   ApiSpeakersIndexRoute: typeof ApiSpeakersIndexRoute
+  ApiAdminRecipientsIndexRoute: typeof ApiAdminRecipientsIndexRoute
   ApiAdminSendEmailIndexRoute: typeof ApiAdminSendEmailIndexRoute
 }
 
@@ -695,6 +708,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSpeakersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/recipients/': {
+      id: '/api/admin/recipients/'
+      path: '/api/admin/recipients'
+      fullPath: '/api/admin/recipients/'
+      preLoaderRoute: typeof ApiAdminRecipientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/send-email/': {
       id: '/api/admin/send-email/'
       path: '/api/admin/send-email'
@@ -757,6 +777,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPitchApplicationsIndexRoute: ApiPitchApplicationsIndexRoute,
   ApiRegistrationsIndexRoute: ApiRegistrationsIndexRoute,
   ApiSpeakersIndexRoute: ApiSpeakersIndexRoute,
+  ApiAdminRecipientsIndexRoute: ApiAdminRecipientsIndexRoute,
   ApiAdminSendEmailIndexRoute: ApiAdminSendEmailIndexRoute,
 }
 export const routeTree = rootRouteImport

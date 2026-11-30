@@ -1,48 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { SendHorizontal, FlaskConical, Users, Search, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { SendHorizontal, FlaskConical, Users, Search, X, RefreshCw } from "lucide-react";
 import { ADMIN_EMAIL, getAuthHeader } from "@/lib/auth";
 import { broadcastEmailHTML, textToHtml } from "@/lib/email-template";
+import {
+  isDeliverableEmail,
+  selectRecipients,
+  type Audience,
+  type PitchApplicationLite,
+  type Recipient,
+  type RegistrationLite,
+} from "@/lib/recipients";
 
 export const Route = createFileRoute("/admin/send-email")({
   component: AdminSendEmail,
 });
 
-interface Registration {
-  registration_id: string;
-  full_name: string;
-  email: string;
-  type: string;
-  status: string;
-}
-
-interface PitchApplication {
-  application_id: string;
-  full_name: string;
-  email: string;
-}
-
-interface Recipient {
-  email: string;
-  fullName: string;
-  registrationId?: string;
-}
-
-const AUDIENCES = [
+const AUDIENCES: { value: Audience; label: string }[] = [
   { value: "all", label: "All registrations" },
   { value: "attendees", label: "Attendees only" },
   { value: "speakers", label: "Speakers only" },
   { value: "confirmed", label: "Confirmed registrations" },
   { value: "pitch", label: "Pitch & Demo applicants" },
   { value: "individual", label: "One or more people" },
-] as const;
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+];
 
 function AdminSendEmail() {
-  const [registrations, setRegistrations] = useState<Registration[]>([]);
-  const [pitchApplications, setPitchApplications] = useState<PitchApplication[]>([]);
-  const [audience, setAudience] = useState<string>("all");
+  const [registrations, setRegistrations] = useState<RegistrationLite[]>([]);
+  const [pitchApplications, setPitchApplications] = useState<PitchApplicationLite[]>([]);
+  const [audience, setAudience] = useState<Audience>("all");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState<"bulk" | "test" | null>(null);
@@ -50,24 +36,55 @@ function AdminSendEmail() {
   const [selectedPeople, setSelectedPeople] = useState<Recipient[]>([]);
   const [search, setSearch] = useState("");
   const [svcStatus, setSvcStatus] = useState<{ configured: boolean; from: string } | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastRefreshed, setLastRefreshed] = useState<string | null>(null);
+
+  const fetchData = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      const stamp = Date.now();
+      const [recipientsRes, svcRes] = await Promise.all([
+        fetch(`/api/admin/recipients?t=${stamp}`, {
+          cache: "no-store",
+          headers: { "x-admin-auth": getAuthHeader() },
+        }),
+        fetch(`/api/admin/send-email?t=${stamp}`, {
+          cache: "no-store",
+          headers: { "x-admin-auth": getAuthHeader() },
+        }),
+      ]);
+      if (!recipientsRes.ok) {
+        throw new Error(`Recipient refresh failed (${recipientsRes.status})`);
+      }
+      const data = await recipientsRes.json();
+      setRegistrations(data.registrations ?? []);
+      setPitchApplications(data.pitchApplications ?? []);
+      setLastRefreshed(data.generatedAt ?? new Date().toISOString());
+      if (svcRes.ok) setSvcStatus(await svcRes.json());
+    } catch (err) {
+      console.error("Failed to refresh recipients:", err);
+      setToast({ message: "Could not refresh the recipient list", type: "error" });
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const [regsRes, pitchRes, svcRes] = await Promise.all([
-          fetch("/api/registrations"),
-          fetch("/api/pitch-applications"),
-          fetch("/api/admin/send-email", { headers: { "x-admin-auth": getAuthHeader() } }),
-        ]);
-        if (regsRes.ok) setRegistrations(await regsRes.json());
-        if (pitchRes.ok) setPitchApplications(await pitchRes.json());
-        if (svcRes.ok) setSvcStatus(await svcRes.json());
-      } catch (err) {
-        console.error("Failed to fetch recipients:", err);
-      }
-    }
-    fetchData();
-  }, []);
+    void fetchData();
+  }, [fetchData]);
+
+  // A page left open overnight must not send to yesterday's recipient list.
+  useEffect(() => {
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void fetchData();
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [fetchData]);
 
   useEffect(() => {
     if (!toast) return;
@@ -76,23 +93,15 @@ function AdminSendEmail() {
   }, [toast]);
 
   const allPeople = useMemo(() => {
-    const list: Recipient[] = [
-      ...registrations.map((r) => ({
-        email: r.email,
-        fullName: r.full_name,
-        registrationId: r.registration_id,
-      })),
-      ...pitchApplications.map((p) => ({
-        email: p.email,
-        fullName: p.full_name,
-        registrationId: p.application_id,
-      })),
+    const args = { registrations, pitchApplications, selectedPeople: [] };
+    const list = [
+      ...selectRecipients({ ...args, audience: "all" }).recipients,
+      ...selectRecipients({ ...args, audience: "pitch" }).recipients,
     ];
     const seen = new Set<string>();
     const deduped = list.filter((p) => {
-      const email = p.email.trim().toLowerCase();
-      if (!email || seen.has(email)) return false;
-      seen.add(email);
+      if (seen.has(p.email)) return false;
+      seen.add(p.email);
       return true;
     });
     return deduped.sort((a, b) => a.fullName.localeCompare(b.fullName));
@@ -111,50 +120,28 @@ function AdminSendEmail() {
       )
       .slice(0, 50);
     const exactEmail = allPeople.some((p) => p.email.toLowerCase() === ql);
-    if (EMAIL_RE.test(q) && !exactEmail) {
+    if (isDeliverableEmail(q) && !exactEmail) {
       return [{ email: q, fullName: q }, ...matched];
     }
     return matched;
   }, [search, allPeople]);
 
-  const recipients = useMemo(() => {
-    let list: Recipient[];
-    if (audience === "individual") {
-      list = selectedPeople;
-    } else if (audience === "pitch") {
-      list = pitchApplications.map((p) => ({
-        email: p.email,
-        fullName: p.full_name,
-        registrationId: p.application_id,
-      }));
-    } else {
-      list = registrations
-        .filter((r) => {
-          if (audience === "attendees") return r.type === "attendee";
-          if (audience === "speakers") return r.type === "speaker";
-          if (audience === "confirmed") return r.status === "Confirmed";
-          return true;
-        })
-        .map((r) => ({
-          email: r.email,
-          fullName: r.full_name,
-          registrationId: r.registration_id,
-        }));
-    }
-    const seen = new Set<string>();
-    return list.filter((r) => {
-      const email = r.email.trim().toLowerCase();
-      if (!email || seen.has(email)) return false;
-      seen.add(email);
-      return true;
-    });
-  }, [audience, selectedPeople, registrations, pitchApplications]);
+  const { recipients, skipped: skippedCount } = useMemo(
+    () =>
+      selectRecipients({
+        audience,
+        registrations,
+        pitchApplications,
+        selectedPeople,
+      }),
+    [audience, registrations, pitchApplications, selectedPeople],
+  );
 
   const sample = recipients[0];
   const previewHtml = useMemo(
     () =>
       broadcastEmailHTML({
-        subject: subject.trim() || "Reminder: The Care Conference 2026",
+        subject: subject.trim() || "Thank you for joining us at The Care Conference 2026",
         fullName: sample?.fullName || "Delegate",
         bodyHtml: textToHtml(
           message.trim() ||
@@ -188,7 +175,14 @@ function AdminSendEmail() {
           "Content-Type": "application/json",
           "x-admin-auth": getAuthHeader(),
         },
-        body: JSON.stringify({ recipients: list, subject, message }),
+        body: JSON.stringify({
+          subject,
+          message,
+          audience: mode === "test" ? "individual" : audience,
+          ...((mode === "test" || audience === "individual") && {
+            recipients: list,
+          }),
+        }),
       });
       const data = await res.json();
       if (data.success) {
@@ -264,12 +258,12 @@ function AdminSendEmail() {
             <label htmlFor="audience" className="block font-display text-sm font-semibold">
               Recipients
             </label>
-            <div className="mt-2 flex items-center gap-3">
+            <div className="mt-2 flex flex-wrap items-center gap-3">
               <select
                 id="audience"
                 value={audience}
-                onChange={(e) => setAudience(e.target.value)}
-                className="flex-1 rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                onChange={(e) => setAudience(e.target.value as Audience)}
+                className="min-w-[12rem] flex-1 rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
               >
                 {AUDIENCES.map((a) => (
                   <option key={a.value} value={a.value}>
@@ -281,7 +275,25 @@ function AdminSendEmail() {
                 <Users className="size-3.5" />
                 {recipients.length}
               </span>
+              <button
+                type="button"
+                onClick={() => void fetchData()}
+                disabled={refreshing || sending !== null}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-input px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RefreshCw className={refreshing ? "size-3.5 animate-spin" : "size-3.5"} />
+                {refreshing ? "Refreshing…" : "Refresh"}
+              </button>
             </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {lastRefreshed
+                ? `Loaded from the database at ${new Date(lastRefreshed).toLocaleTimeString()} · `
+                : "Loading recipients… · "}
+              {skippedCount > 0
+                ? `${skippedCount} invalid or duplicate address${skippedCount === 1 ? "" : "es"} skipped. `
+                : "All addresses are deliverable. "}
+              Sends always resolve the latest database list.
+            </p>
 
             {audience === "individual" && (
               <div className="mt-3 space-y-3">
@@ -363,7 +375,7 @@ function AdminSendEmail() {
               maxLength={200}
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g. Reminder: Care Conference 2026 is 2 weeks away"
+              placeholder="e.g. Thank you for joining us at The Care Conference 2026"
               className="mt-2 w-full rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
@@ -379,7 +391,7 @@ function AdminSendEmail() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={
-                "Hi {{firstName}},\n\nThis is a friendly reminder that The Care Conference 2026 takes place on 19 November 2026 at IALA Hub, Lagos.\n\nWe look forward to seeing you there."
+                "Hi {{firstName}},\n\nThank you for joining us at The Care Conference 2026 on 19 November at IALA Hub, Lagos. We hope you learned something new and made meaningful connections.\n\nWe look forward to seeing you again."
               }
               className="mt-2 w-full resize-y rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
