@@ -2,13 +2,13 @@ import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, type PDFFont, rgb } from "pdf-lib";
 import { CERTIFICATE_TEMPLATE_BASE64, MONTSERRAT_BOLD_BASE64 } from "./certificate-assets";
 
-// Coordinates measured from the Canva export's text layer. The original
-// placeholder ("Full Name of Participants") sat at x=191..601, baseline 339,
-// rendered at 41.18pt scaled by 0.75 — i.e. 30.885pt in PDF page space.
-const NAME_CENTER_X = 396;
-const NAME_BASELINE_Y = 339;
-const NAME_MAX_WIDTH = 410;
-const BASE_SIZE = 41.18 * 0.75;
+// Updated A4-landscape design supplied 30 Nov 2026. The underline runs from
+// x=219.277 to x=622.613 at y=316.243, so the name is centred on that rule and
+// sits just above it. Long names shrink to stay inside the rule.
+const NAME_CENTER_X = 420.945;
+const NAME_BASELINE_Y = 330;
+const NAME_MAX_WIDTH = 380;
+const BASE_SIZE = 30;
 
 let templateCache: Uint8Array | null = null;
 let fontCache: Uint8Array | null = null;
@@ -27,7 +27,7 @@ function getFont(): Uint8Array {
   return fontCache;
 }
 
-/** Renders the Canva certificate with `name` in place of the placeholder. */
+/** Renders the updated certificate with `name` centred above the name rule. */
 export async function renderCertificatePdf(name: string): Promise<Uint8Array> {
   const trimmed = String(name || "")
     .trim()
