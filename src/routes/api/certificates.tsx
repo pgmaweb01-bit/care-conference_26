@@ -78,7 +78,10 @@ export const Route = createFileRoute("/api/certificates")({
           targets = targets.slice(0, limit);
 
           const results: CertificateResult[] = [];
-          const concurrency = 5;
+          // Resend allows 10 requests/second. Two sends every 250ms stays
+          // safely under that while keeping the batch reasonably quick.
+          const concurrency = 2;
+          const chunkDelayMs = 250;
           for (let i = 0; i < targets.length; i += concurrency) {
             const chunk = targets.slice(i, i + concurrency);
             const chunkResults = await Promise.all(
@@ -119,6 +122,9 @@ export const Route = createFileRoute("/api/certificates")({
               }),
             );
             results.push(...chunkResults);
+            if (i + concurrency < targets.length) {
+              await new Promise((resolve) => setTimeout(resolve, chunkDelayMs));
+            }
           }
 
           const stats = await getCertificateStats();
