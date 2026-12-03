@@ -1,7 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Images, X } from "lucide-react";
-import { PageHero } from "@/components/section";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { ALL_GALLERY_PHOTOS } from "@/data/gallery";
 
 export const Route = createFileRoute("/gallery")({
@@ -60,32 +59,10 @@ function GalleryPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Gallery"
-        title="The Care Conference 2026, in pictures."
-        lede="Sixty photographs from 19 November 2026 — the room filling, the case being made, the rooms and pitches, and the people who carried the day."
-        backgroundImage="/gallery-2026/MCA2026_24.jpg"
-      >
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-md border border-white/25 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-ink-foreground/80">
-            <Images className="size-4" />
-            Free to view. No sign-in.
-          </span>
-          <Link
-            to="/recap"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-accent-foreground transition-opacity hover:opacity-90"
-          >
-            Read the Recap
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </PageHero>
-
-      {/* PHOTO GRID */}
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-10">
+        <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
           {ALL_GALLERY_PHOTOS.map((photo, index) => (
-            <figure key={photo.src} className="mb-4 break-inside-avoid">
+            <figure key={photo.src} className="mb-3 break-inside-avoid sm:mb-4">
               <button
                 type="button"
                 onClick={() => setActive(index)}
@@ -104,29 +81,6 @@ function GalleryPage() {
           ))}
         </div>
       </div>
-
-      {/* BOTTOM CTA */}
-      <section className="border-t border-border bg-linen">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center">
-          <div>
-            <p className="eyebrow text-primary">The record of the day</p>
-            <h2 className="mt-3 font-display text-2xl font-extrabold lg:text-3xl">
-              What the room agreed, and what comes next.
-            </h2>
-            <p className="mt-2 max-w-[60ch] text-muted-foreground">
-              Read the post-conference recap: the position, the Ministry’s charge and the way
-              forward.
-            </p>
-          </div>
-          <Link
-            to="/recap"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Read the Recap
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </section>
 
       {/* LIGHTBOX */}
       {current ? (
