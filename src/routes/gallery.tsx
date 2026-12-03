@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Images, X } from "lucide-react";
+import { PageHero } from "@/components/section";
 import { ALL_GALLERY_PHOTOS } from "@/data/gallery";
 
 export const Route = createFileRoute("/gallery")({
@@ -59,6 +60,27 @@ function GalleryPage() {
 
   return (
     <>
+      <PageHero
+        eyebrow="Gallery"
+        title="The Care Conference 2026, in pictures."
+        lede="Sixty photographs from 19 November 2026 — the room filling, the case being made, the rooms and pitches, and the people who carried the day."
+        backgroundImage="/gallery-2026/MCA2026_24.jpg"
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-md border border-white/25 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-ink-foreground/80">
+            <Images className="size-4" />
+            Free to view. No sign-in.
+          </span>
+          <Link
+            to="/recap"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Read the Recap
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </PageHero>
+
       <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-10">
         <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
           {ALL_GALLERY_PHOTOS.map((photo, index) => (
