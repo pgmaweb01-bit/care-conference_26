@@ -18,7 +18,7 @@ export const Route = createFileRoute("/recap")({
       {
         property: "og:description",
         content:
-          "250+ delegates, five policy layers and a national charge: read what happened at The Care Conference 2026 and what comes next.",
+          "350+ delegates, five policy layers and a national charge: read what happened at The Care Conference 2026 and what comes next.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/recap" },

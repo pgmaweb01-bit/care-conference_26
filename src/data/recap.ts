@@ -9,14 +9,14 @@ export const RECAP = {
   venue: "IALA Hub, The Chair Centre, Lekki, Lagos",
   theme: "Care as Infrastructure",
   subtitle: "Building a National Position on Home Healthcare for Nigeria",
-  lede: "On one day, in one room, more than 250 people from across the healthcare value chain set out a national position on home healthcare. The conference has ended. The work it began has not.",
+  lede: "On one day, in one room, more than 350 people from across the healthcare value chain set out a national position on home healthcare. The conference has ended. The work it began has not.",
   stats: [
-    { value: "250+", label: "delegates in the room" },
+    { value: "350+", label: "delegates in the room" },
     { value: "5", label: "policy layers" },
   ],
   convening: [
     "The Purple Global Mission convened The Care Conference 2026 on Thursday 19 November 2026 at The Chair Centre, Lekki, Lagos. The theme was Care as Infrastructure: Building a National Position on Home Healthcare for Nigeria.",
-    "More than 250 delegates from across the healthcare value chain attended in person, drawn by the urgency of standardising and improving home healthcare in Nigeria. The proceedings were also streamed live on YouTube.",
+    "More than 350 delegates from across the healthcare value chain attended in person, drawn by the urgency of standardising and improving home healthcare in Nigeria. The proceedings were also streamed live on YouTube.",
     "The day brought government, clinicians, home healthcare providers, families, funders and innovators into one room.",
   ],
   programme: [
