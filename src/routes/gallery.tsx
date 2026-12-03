@@ -154,9 +154,6 @@ function GalleryPage() {
                         className="w-full transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </button>
-                    <figcaption className="mt-2 px-0.5 text-xs leading-relaxed text-muted-foreground">
-                      {photo.caption}
-                    </figcaption>
                   </figure>
                 );
               })}
@@ -238,8 +235,7 @@ function GalleryPage() {
               alt={current.caption}
               className="max-h-[78vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
             />
-            <figcaption className="mt-4 flex max-w-3xl flex-col items-center gap-1 px-4 text-center">
-              <span className="text-sm leading-relaxed text-white/90">{current.caption}</span>
+            <figcaption className="mt-4 flex flex-col items-center gap-1 px-4 text-center">
               <span className="text-xs text-white/50">
                 {(active ?? 0) + 1} / {ALL_GALLERY_PHOTOS.length}
               </span>
