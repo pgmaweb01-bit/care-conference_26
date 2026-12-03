@@ -13,8 +13,6 @@ export const RECAP = {
   stats: [
     { value: "250+", label: "delegates in the room" },
     { value: "5", label: "policy layers" },
-    { value: "1", label: "ministerial charge" },
-    { value: "60", label: "photographs from the day" },
   ],
   convening: [
     "The Purple Global Mission convened The Care Conference 2026 on Thursday 19 November 2026 at The Chair Centre, Lekki, Lagos. The theme was Care as Infrastructure: Building a National Position on Home Healthcare for Nigeria.",

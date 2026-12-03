@@ -59,7 +59,7 @@ function RecapPage() {
 
       {/* STATS */}
       <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border sm:grid-cols-4">
+        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-px bg-border">
           {RECAP.stats.map((stat) => (
             <div key={stat.label} className="bg-background px-6 py-8 text-center sm:py-10">
               <p className="font-display text-4xl font-extrabold text-primary sm:text-5xl">
