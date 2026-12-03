@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { ExternalLink, Images, Lock } from "lucide-react";
 import { PageHero } from "@/components/section";
@@ -89,6 +89,26 @@ function PhotosPage() {
 
       <section className="section-pad">
         <div className="mx-auto max-w-2xl px-5 sm:px-8">
+          <div className="mb-6 flex flex-col gap-4 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Images className="size-5" />
+              </span>
+              <div>
+                <p className="font-display text-sm font-bold">The public gallery is live</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Browse all 60 photographs from the day — no email needed.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/gallery"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-input px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-secondary"
+            >
+              View Gallery
+            </Link>
+          </div>
+
           {unlocked ? (
             <div className="rounded-xl border border-border bg-card p-8 text-center shadow-sm">
               <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">

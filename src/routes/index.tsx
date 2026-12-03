@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState, useEffect } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Images } from "lucide-react";
 import { SectionHeading } from "@/components/section";
 import { KenBurnsHero } from "@/components/ken-burns-hero";
-import { StaticGallery } from "@/components/static-gallery";
 import {
   AUDIENCE,
   CASE_GAPS,
@@ -14,6 +12,7 @@ import {
   SPEAKERS,
   TAKEAWAYS,
 } from "@/data/conference";
+import { GALLERY_MARQUEE, GALLERY_TEASER } from "@/data/gallery";
 import { speakerInitials } from "@/lib/utils";
 import { useRegistrationOpen } from "@/lib/registration";
 
@@ -40,140 +39,9 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-function Countdown() {
-  const target = useMemo(() => new Date("2026-11-19T08:00:00+01:00").getTime(), []);
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const diff = Math.max(0, target - now);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const mins = Math.floor((diff % 3_600_000) / 60_000);
-  const secs = Math.floor((diff % 60_000) / 1000);
-
-  const units = [
-    { label: "Days", value: days },
-    { label: "Hours", value: hours },
-    { label: "Min", value: mins },
-    { label: "Sec", value: secs },
-  ];
-
-  return (
-    <section className="border-y border-border bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-        <div className="flex flex-col items-center gap-8 sm:flex-row sm:justify-center sm:gap-10">
-          <div className="text-center sm:text-left">
-            <p className="eyebrow text-primary-foreground/70">Countdown to the Conference</p>
-            <p className="mt-3 font-display text-xl font-extrabold leading-tight">{EVENT.date}</p>
-            <p className="mt-1 max-w-[30ch] text-sm leading-relaxed text-primary-foreground/70">
-              {EVENT.time} &middot; {EVENT.venue}
-            </p>
-          </div>
-          <div className="hidden h-16 w-px bg-primary-foreground/25 sm:block" aria-hidden="true" />
-          <div className="flex gap-4 sm:gap-6">
-            {units.map((u) => (
-              <div key={u.label} className="text-center">
-                <span className="block font-display text-3xl font-extrabold tabular-nums sm:text-4xl">
-                  {String(u.value).padStart(2, "0")}
-                </span>
-                <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-primary-foreground/60">
-                  {u.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─── CONTINUOUS SCROLL GALLERY ─── */
-const GALLERY_IMAGES = [
-  "/Gallery/IMG_4302.JPG.jpeg",
-  "/Gallery/IMG_4299.JPG.jpeg",
-  "/Gallery/IMG_4297.JPG.jpeg",
-  "/Gallery/IMG_4296.JPG.jpeg",
-  "/Gallery/IMG_4290.JPG.jpeg",
-  "/Gallery/IMG_4287.JPG.jpeg",
-  "/Gallery/IMG_4262.JPG.jpeg",
-  "/Gallery/IMG_4252.JPG.jpeg",
-  "/Gallery/IMG_4250.JPG.jpeg",
-  "/Gallery/IMG_4249.JPG.jpeg",
-  "/Gallery/IMG_3965.JPG.jpeg",
-  "/Gallery/IMG_3958.JPG.jpeg",
-  "/Gallery/IMG_3957.JPG.jpeg",
-  "/Gallery/IMG_2040.JPG.jpeg",
-  "/Gallery/IMG_2038.JPG.jpeg",
-  "/Gallery/IMG_2036.JPG.jpeg",
-  "/Gallery/IMG_2035.JPG.jpeg",
-  "/Gallery/IMG_2033.JPG.jpeg",
-  "/Gallery/IMG_2028.JPG.jpeg",
-  "/Gallery/IMG_2026.JPG.jpeg",
-  "/Gallery/IMG_2022.JPG.jpeg",
-  "/Gallery/IMG_2020.JPG.jpeg",
-  "/Gallery/IMG_2017.PNG",
-  "/Gallery/IMG_2013.PNG",
-  "/Gallery/IMG_1995.JPG.jpeg",
-  "/Gallery/IMG_1994.JPG.jpeg",
-  "/Gallery/IMG_1983.JPG.jpeg",
-  "/Gallery/IMG_1982.JPG.jpeg",
-  "/Gallery/IMG_1925.JPG.jpeg",
-  "/Gallery/BLQ09408.webp",
-  "/Gallery/BLQ09389.webp",
-  "/Gallery/BLQ09388.webp",
-  "/Gallery/BLQ09386.webp",
-  "/Gallery/BLQ09384.webp",
-  "/Gallery/BLQ09377.webp",
-  "/Gallery/BLQ09374.webp",
-  "/Gallery/BLQ09361.webp",
-  "/Gallery/BLQ09354.webp",
-  "/Gallery/BLQ09344.webp",
-  "/Gallery/BLQ09338.webp",
-  "/Gallery/BLQ09331.webp",
-  "/Gallery/BLQ09293.webp",
-  "/Gallery/BLQ09272.webp",
-  "/Gallery/BLQ09246.webp",
-  "/Gallery/BLQ09223.webp",
-  "/Gallery/BLQ09213.webp",
-];
-
-const GALLERY_STATIC_IMAGES = [
-  "/Gallery 2/IMG_1985.JPG.jpeg",
-  "/Gallery 2/IMG_1986.JPG.jpeg",
-  "/Gallery 2/IMG_1988.JPG.jpeg",
-  "/Gallery 2/IMG_1992.JPG.jpeg",
-  "/Gallery 2/IMG_1996.JPG.jpeg",
-  "/Gallery 2/IMG_2002.JPG.jpeg",
-  "/Gallery 2/IMG_2029.JPG.jpeg",
-  "/Gallery 2/IMG_2032.JPG.jpeg",
-  "/Gallery 2/IMG_2034.JPG.jpeg",
-  "/Gallery 2/IMG_2037.JPG.jpeg",
-  "/Gallery 2/IMG_2142.JPG.jpeg",
-  "/Gallery 2/IMG_2144.JPG.jpeg",
-  "/Gallery 2/IMG_2145.JPG.jpeg",
-  "/Gallery 2/IMG_2148.JPG.jpeg",
-  "/Gallery 2/IMG_2150.JPG.jpeg",
-  "/Gallery 2/IMG_2153.JPG.jpeg",
-  "/Gallery 2/IMG_2156.JPG.jpeg",
-  "/Gallery 2/IMG_2208.JPG.jpeg",
-  "/Gallery 2/IMG_2209.JPG.jpeg",
-  "/Gallery 2/IMG_2213.JPG.jpeg",
-  "/Gallery 2/IMG_2214.JPG.jpeg",
-  "/Gallery 2/IMG_2219.JPG.jpeg",
-  "/Gallery 2/IMG_2222.JPG.jpeg",
-  "/Gallery 2/IMG_2223.JPG.jpeg",
-  "/Gallery 2/IMG_2225.JPG.jpeg",
-  "/Gallery 2/IMG_2229.JPG.jpeg",
-  "/Gallery 2/IMG_2402.JPG.jpeg",
-];
-
 function ScrollingGallery({
-  images = GALLERY_IMAGES,
+  images = GALLERY_MARQUEE,
   reverse = false,
 }: {
   images?: string[];
@@ -237,27 +105,54 @@ function HomePage() {
 
             <div className="animate-rise mt-8 flex flex-wrap justify-center gap-4">
               <Link
-                to="/register"
-                className={
-                  registrationOpen
-                    ? "group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.03]"
-                    : "inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-foreground/70 transition-colors hover:bg-white/10 hover:text-ink-foreground"
-                }
+                to="/recap"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.03]"
               >
-                {registrationOpen ? (
-                  <>
-                    Register Now
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </>
-                ) : (
-                  "Registration Closed"
-                )}
+                Read the Recap
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-foreground transition-colors hover:bg-white/10"
+              >
+                <Images className="size-4" />
+                View 60 Photos
               </Link>
             </div>
 
             <div className="animate-rise mt-6">
               <span className="inline-block h-px w-12 bg-accent/60" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* POST-CONFERENCE BANNER */}
+      <section className="border-b border-border bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-[68ch]">
+            <p className="eyebrow text-primary-foreground/60">
+              The conference has ended &middot; The work has not
+            </p>
+            <p className="mt-2 font-display text-lg font-bold leading-snug lg:text-xl">
+              The Ministry of Health and Social Welfare has charged The Purple Global Mission with
+              developing a national post-discharge home healthcare policy.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              to="/recap"
+              className="group inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              Read the Recap
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/25 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
+            >
+              View the Photos
+            </Link>
           </div>
         </div>
       </section>
@@ -330,9 +225,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* COUNTDOWN */}
-      <Countdown />
 
       {/* WHY NOW */}
       <section className="section-pad">
@@ -811,47 +703,71 @@ function HomePage() {
         </div>
       </section>
 
-      {/* STATIC GALLERY */}
-      <StaticGallery
-        images={GALLERY_STATIC_IMAGES}
-        eyebrow="From Past Editions"
-        title="Moments from Previous Care Conferences"
-        lede="A look back at the energy, conversations and quiet work from earlier editions of the Care Conference."
-        columns={5}
-      />
+      {/* 2026 GALLERY TEASER */}
+      <section className="border-t border-border bg-card pb-24 pt-20 lg:pb-32 lg:pt-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+            <SectionHeading
+              eyebrow="The Day in Pictures"
+              title="The Care Conference 2026, in sixty photographs."
+              lede="Arrivals, keynotes, panels, pitches and the people who filled the room on 19 November."
+            />
+            <Link
+              to="/gallery"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] transition-colors hover:border-primary/40 hover:bg-primary/5"
+            >
+              Open the Gallery
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {GALLERY_TEASER.map((src) => (
+              <Link
+                key={src}
+                to="/gallery"
+                className="group relative aspect-[4/3] overflow-hidden rounded-lg"
+              >
+                <img
+                  src={src}
+                  alt="The Care Conference 2026"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors group-hover:bg-ink/15" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* FINAL CTA */}
       <section className="border-t border-border bg-linen">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-          <p className="eyebrow text-primary">Call to Action</p>
-          <h2 className="mt-4 max-w-[20ch] font-display text-4xl font-extrabold leading-[1] lg:text-6xl">
-            Be Part of the National Conversation
+          <p className="eyebrow text-primary">The Work Continues</p>
+          <h2 className="mt-4 max-w-[22ch] font-display text-4xl font-extrabold leading-[1] lg:text-6xl">
+            The conference ended. The work has not.
           </h2>
           <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-            The future of care in Nigeria will be shaped by the people willing to participate in the
-            conversation today. Join policymakers, healthcare professionals, caregivers, innovators,
-            researchers, investors and community leaders at the Care Conference 2026.
+            The Ministry’s charge is now in writing. The next phase is evidence, consultation and a
+            draft post-discharge home healthcare policy for Nigeria. Read the recap, see the day in
+            pictures, or partner with us on the work ahead.
           </p>
           <p className="mt-8 font-display text-sm font-bold uppercase tracking-[0.16em] text-primary">
-            Care as Infrastructure. Building a National Position on Home Care for Nigeria.
+            Care as Infrastructure. Building a National Position on Home Healthcare for Nigeria.
           </p>
           <p className="mt-2 font-display text-sm text-muted-foreground">{EVENT.date} | Lagos</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/register"
-              className={
-                registrationOpen
-                  ? "inline-flex items-center gap-2 rounded-md bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground transition-colors hover:bg-primary/90"
-                  : "inline-flex items-center gap-2 rounded-md border border-input px-7 py-4 font-display text-sm font-bold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              }
+              to="/recap"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              {registrationOpen ? (
-                <>
-                  Register Now <ArrowRight className="size-4" />
-                </>
-              ) : (
-                "Registration Closed"
-              )}
+              Read the Recap <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-2 rounded-md border border-input px-7 py-4 font-display text-sm font-bold uppercase tracking-[0.1em] transition-colors hover:bg-secondary"
+            >
+              View the Gallery
             </Link>
             <Link
               to="/partners"

@@ -6,8 +6,10 @@ const QUICK_LINKS = [
   { to: "/about", label: "About" },
   { to: "/speakers", label: "Speakers" },
   { to: "/policy-sessions", label: "Policy Sessions" },
-  { to: "/brochure", label: "E-Brochure" },
+  { to: "/recap", label: "Post-Conference Recap" },
+  { to: "/gallery", label: "Conference Gallery" },
   { to: "/photos", label: "Photos" },
+  { to: "/brochure", label: "E-Brochure" },
 ] as const;
 
 const SECOND_LINKS = [
@@ -72,14 +74,12 @@ export function SiteFooter() {
 
         <div className="lg:col-span-3">
           <Link
-            to="/register"
-            className={
-              registrationOpen
-                ? "inline-block rounded-md bg-accent px-5 py-3 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-accent-foreground transition-opacity hover:opacity-90"
-                : "inline-block rounded-md border border-white/20 px-5 py-3 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-ink-foreground/70 transition-colors hover:bg-white/10"
-            }
+            to={registrationOpen ? "/register" : "/recap"}
+            className="inline-block rounded-md bg-accent px-5 py-3 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-accent-foreground transition-opacity hover:opacity-90"
           >
-            {registrationOpen ? "Register for Care Conference 2026" : "Registration Closed"}
+            {registrationOpen
+              ? "Register for Care Conference 2026"
+              : "Read the Post-Conference Recap"}
           </Link>
           <p className="eyebrow mt-6 text-ink-foreground/50">Organised by</p>
           <p className="mt-2 font-display text-sm font-semibold">{EVENT.organiser}</p>

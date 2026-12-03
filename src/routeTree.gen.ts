@@ -15,11 +15,13 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BrochureRouteImport } from './routes/brochure'
 import { Route as CaresoukRouteImport } from './routes/caresouk'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PitchAndDemoRouteImport } from './routes/pitch-and-demo'
 import { Route as PolicySessionsRouteImport } from './routes/policy-sessions'
 import { Route as ProgrammeRouteImport } from './routes/programme'
+import { Route as RecapRouteImport } from './routes/recap'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SpeakersRouteImport } from './routes/speakers'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
@@ -75,6 +77,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
@@ -98,6 +105,11 @@ const PolicySessionsRoute = PolicySessionsRouteImport.update({
 const ProgrammeRoute = ProgrammeRouteImport.update({
   id: '/programme',
   path: '/programme',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecapRoute = RecapRouteImport.update({
+  id: '/recap',
+  path: '/recap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -230,11 +242,13 @@ export interface FileRoutesByFullPath {
   '/brochure': typeof BrochureRoute
   '/caresouk': typeof CaresoukRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/partners': typeof PartnersRoute
   '/photos': typeof PhotosRoute
   '/pitch-and-demo': typeof PitchAndDemoRoute
   '/policy-sessions': typeof PolicySessionsRoute
   '/programme': typeof ProgrammeRoute
+  '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/speakers': typeof SpeakersRoute
   '/admin/check-in': typeof AdminCheckInRoute
@@ -266,11 +280,13 @@ export interface FileRoutesByTo {
   '/brochure': typeof BrochureRoute
   '/caresouk': typeof CaresoukRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/partners': typeof PartnersRoute
   '/photos': typeof PhotosRoute
   '/pitch-and-demo': typeof PitchAndDemoRoute
   '/policy-sessions': typeof PolicySessionsRoute
   '/programme': typeof ProgrammeRoute
+  '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/speakers': typeof SpeakersRoute
   '/admin/check-in': typeof AdminCheckInRoute
@@ -304,11 +320,13 @@ export interface FileRoutesById {
   '/brochure': typeof BrochureRoute
   '/caresouk': typeof CaresoukRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/partners': typeof PartnersRoute
   '/photos': typeof PhotosRoute
   '/pitch-and-demo': typeof PitchAndDemoRoute
   '/policy-sessions': typeof PolicySessionsRoute
   '/programme': typeof ProgrammeRoute
+  '/recap': typeof RecapRoute
   '/register': typeof RegisterRoute
   '/speakers': typeof SpeakersRoute
   '/admin/check-in': typeof AdminCheckInRoute
@@ -343,11 +361,13 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/caresouk'
     | '/contact'
+    | '/gallery'
     | '/partners'
     | '/photos'
     | '/pitch-and-demo'
     | '/policy-sessions'
     | '/programme'
+    | '/recap'
     | '/register'
     | '/speakers'
     | '/admin/check-in'
@@ -379,11 +399,13 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/caresouk'
     | '/contact'
+    | '/gallery'
     | '/partners'
     | '/photos'
     | '/pitch-and-demo'
     | '/policy-sessions'
     | '/programme'
+    | '/recap'
     | '/register'
     | '/speakers'
     | '/admin/check-in'
@@ -416,11 +438,13 @@ export interface FileRouteTypes {
     | '/brochure'
     | '/caresouk'
     | '/contact'
+    | '/gallery'
     | '/partners'
     | '/photos'
     | '/pitch-and-demo'
     | '/policy-sessions'
     | '/programme'
+    | '/recap'
     | '/register'
     | '/speakers'
     | '/admin/check-in'
@@ -454,11 +478,13 @@ export interface RootRouteChildren {
   BrochureRoute: typeof BrochureRoute
   CaresoukRoute: typeof CaresoukRoute
   ContactRoute: typeof ContactRoute
+  GalleryRoute: typeof GalleryRoute
   PartnersRoute: typeof PartnersRoute
   PhotosRoute: typeof PhotosRoute
   PitchAndDemoRoute: typeof PitchAndDemoRoute
   PolicySessionsRoute: typeof PolicySessionsRoute
   ProgrammeRoute: typeof ProgrammeRoute
+  RecapRoute: typeof RecapRoute
   RegisterRoute: typeof RegisterRoute
   SpeakersRoute: typeof SpeakersRoute
   ApiCertificatesRoute: typeof ApiCertificatesRoute
@@ -519,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partners': {
       id: '/partners'
       path: '/partners'
@@ -552,6 +585,13 @@ declare module '@tanstack/react-router' {
       path: '/programme'
       fullPath: '/programme'
       preLoaderRoute: typeof ProgrammeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recap': {
+      id: '/recap'
+      path: '/recap'
+      fullPath: '/recap'
+      preLoaderRoute: typeof RecapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -760,11 +800,13 @@ const rootRouteChildren: RootRouteChildren = {
   BrochureRoute: BrochureRoute,
   CaresoukRoute: CaresoukRoute,
   ContactRoute: ContactRoute,
+  GalleryRoute: GalleryRoute,
   PartnersRoute: PartnersRoute,
   PhotosRoute: PhotosRoute,
   PitchAndDemoRoute: PitchAndDemoRoute,
   PolicySessionsRoute: PolicySessionsRoute,
   ProgrammeRoute: ProgrammeRoute,
+  RecapRoute: RecapRoute,
   RegisterRoute: RegisterRoute,
   SpeakersRoute: SpeakersRoute,
   ApiCertificatesRoute: ApiCertificatesRoute,

@@ -11,8 +11,8 @@ const NAV = [
   { to: "/caresouk", label: "CareSouk" },
   { to: "/pitch-and-demo", label: "Pitch & Demo" },
   { to: "/partners", label: "Partners" },
-  { to: "/brochure", label: "Brochure" },
-  { to: "/photos", label: "Photos" },
+  { to: "/recap", label: "Recap" },
+  { to: "/gallery", label: "Gallery" },
 ] as const;
 
 export function SiteHeader() {
@@ -49,14 +49,10 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            to="/register"
-            className={
-              registrationOpen
-                ? "rounded-md bg-primary px-4 py-2 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90"
-                : "rounded-md border border-border px-4 py-2 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
-            }
+            to={registrationOpen ? "/register" : "/recap"}
+            className="rounded-md bg-primary px-4 py-2 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            {registrationOpen ? "Register Now" : "Registration Closed"}
+            {registrationOpen ? "Register Now" : "Read the Recap"}
           </Link>
           <button
             type="button"
