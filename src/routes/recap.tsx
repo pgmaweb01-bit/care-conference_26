@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, FileText, Images, Quote } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, FileText, Images, Quote } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/section";
 import { EVENT, POLICY_LAYERS } from "@/data/conference";
 import { GALLERY_TEASER } from "@/data/gallery";
 import { RECAP } from "@/data/recap";
+
+const COMMUNIQUE_PDF = "/care-conference-2026-communique.pdf";
+const COMMUNIQUE_FILE_NAME = "The-Care-Conference-2026-Communique.pdf";
 
 export const Route = createFileRoute("/recap")({
   head: () => ({
@@ -50,6 +53,57 @@ function RecapPage() {
           {RECAP.date} &middot; {RECAP.venue}
         </p>
       </PageHero>
+
+      {/* COMMUNIQUÉ DOCUMENT */}
+      <section id="communique" className="section-pad scroll-mt-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="The Communiqué"
+            title="Read the document, as issued."
+            lede="The full post-conference communiqué from The Care Conference 2026, embedded below. Read it here or download a copy."
+          />
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={COMMUNIQUE_PDF}
+              download={COMMUNIQUE_FILE_NAME}
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <Download className="size-4" />
+              Download PDF
+            </a>
+            <a
+              href={COMMUNIQUE_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-input px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] transition-colors hover:bg-secondary"
+            >
+              <ExternalLink className="size-4" />
+              Open in New Tab
+            </a>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <iframe
+              src={`${COMMUNIQUE_PDF}#view=FitH`}
+              title="The Care Conference 2026 Communiqué"
+              className="h-[75vh] w-full"
+            />
+          </div>
+
+          <p className="mt-4 text-sm text-muted-foreground">
+            Having trouble viewing?{" "}
+            <a
+              href={COMMUNIQUE_PDF}
+              download={COMMUNIQUE_FILE_NAME}
+              className="font-medium text-primary hover:underline"
+            >
+              Download the PDF
+            </a>{" "}
+            and open it in your preferred PDF reader.
+          </p>
+        </div>
+      </section>
 
       {/* STATS */}
       <section className="border-b border-border bg-background">
