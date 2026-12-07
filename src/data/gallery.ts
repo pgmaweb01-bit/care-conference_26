@@ -121,7 +121,18 @@ export const GALLERY_CHAPTERS: GalleryChapter[] = [
   },
 ];
 
-export const ALL_GALLERY_PHOTOS = GALLERY_CHAPTERS.flatMap((chapter) => chapter.photos);
+const BASE_GALLERY_PHOTOS = GALLERY_CHAPTERS.flatMap((chapter) => chapter.photos);
+
+/**
+ * A second, higher-resolution set of the same 60 scenes. The public gallery
+ * shows both sets, so the page carries 120 photographs in total.
+ */
+export const EXTRA_GALLERY_PHOTOS: GalleryPhoto[] = BASE_GALLERY_PHOTOS.map((item) => ({
+  ...item,
+  src: item.src.replace("/gallery-2026/", "/gallery-2026-extra/"),
+}));
+
+export const ALL_GALLERY_PHOTOS = [...BASE_GALLERY_PHOTOS, ...EXTRA_GALLERY_PHOTOS];
 
 /** A wider hand-picked set for the homepage marquee. */
 export const GALLERY_MARQUEE = [

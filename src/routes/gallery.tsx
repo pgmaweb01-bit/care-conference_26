@@ -11,7 +11,7 @@ export const Route = createFileRoute("/gallery")({
       {
         name: "description",
         content:
-          "Sixty photographs from The Care Conference 2026, held on 19 November 2026 at IALA Hub, The Chair Centre, Lagos. Free to view, no sign-in required.",
+          "One hundred and twenty photographs from The Care Conference 2026, held on 19 November 2026 at IALA Hub, The Chair Centre, Lagos. Free to view, no sign-in required.",
       },
       { property: "og:title", content: "Conference Gallery — The Care Conference 2026" },
       {
@@ -63,7 +63,7 @@ function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         title="The Care Conference 2026, in pictures."
-        lede="Sixty photographs from 19 November 2026 — the room filling, the case being made, the rooms and pitches, and the people who carried the day."
+        lede="One hundred and twenty photographs from 19 November 2026 — the room filling, the case being made, the rooms and pitches, and the people who carried the day."
         backgroundImage="/gallery-2026/MCA2026_24.jpg"
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">

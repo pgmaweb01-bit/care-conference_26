@@ -97,7 +97,7 @@ function PhotosPage() {
               <div>
                 <p className="font-display text-sm font-bold">The public gallery is live</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Browse all 60 photographs from the day — no email needed.
+                  Browse all 120 photographs from the day — no email needed.
                 </p>
               </div>
             </div>

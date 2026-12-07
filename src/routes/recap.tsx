@@ -314,7 +314,7 @@ function RecapPage() {
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
             <SectionHeading
               eyebrow="The Day in Pictures"
-              title="Sixty photographs from the room."
+              title="One hundred and twenty photographs from the room."
               lede="Arrivals, keynotes, panels, pitches and the people who made the day."
             />
             <Link

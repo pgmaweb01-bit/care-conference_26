@@ -116,7 +116,7 @@ function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-foreground transition-colors hover:bg-white/10"
               >
                 <Images className="size-4" />
-                View 60 Photos
+                View 120 Photos
               </Link>
             </div>
 
