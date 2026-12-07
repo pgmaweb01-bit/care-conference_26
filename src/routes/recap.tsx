@@ -48,6 +48,13 @@ function RecapPage() {
             <Images className="size-4" />
             View the Photos
           </Link>
+          <a
+            href="#communique"
+            className="inline-flex items-center gap-2 rounded-md border border-white/25 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-foreground transition-colors hover:bg-white/10"
+          >
+            <FileText className="size-4" />
+            Read the Communiqué
+          </a>
         </div>
         <p className="mt-6 font-display text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground/60">
           {RECAP.date} &middot; {RECAP.venue}
@@ -55,7 +62,7 @@ function RecapPage() {
       </PageHero>
 
       {/* COMMUNIQUÉ DOCUMENT */}
-      <section id="communique" className="section-pad scroll-mt-20">
+      <section className="section-pad">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="The Communiqué"
@@ -83,7 +90,10 @@ function RecapPage() {
             </a>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div
+            id="communique"
+            className="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+          >
             <iframe
               src={`${COMMUNIQUE_PDF}#view=FitH`}
               title="The Care Conference 2026 Communiqué"
