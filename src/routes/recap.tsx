@@ -45,12 +45,6 @@ function RecapPage() {
             <Images className="size-4" />
             View the Photos
           </Link>
-          <a
-            href="#the-position"
-            className="inline-flex items-center gap-2 rounded-md border border-white/25 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-foreground transition-colors hover:bg-white/10"
-          >
-            Read the Recap
-          </a>
         </div>
         <p className="mt-6 font-display text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground/60">
           {RECAP.date} &middot; {RECAP.venue}
